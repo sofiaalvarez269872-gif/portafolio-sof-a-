@@ -1,0 +1,177 @@
+/* general */
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: #f4f4f4;
+    color: #111;
+}
+
+/* header */
+.top-header {
+    text-align: center;
+    padding: 30px 0 10px;
+    background: #dcdcdc;
+}
+
+.top-header h1 {
+    margin: 0;
+    font-size: 48px;
+    letter-spacing: 4px;
+    font-weight: 500;
+}
+
+.top-header p {
+    margin: 5px 0 0;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: lowercase;
+}
+
+/* nav bar */
+.nav-bar {
+    display: grid;
+    grid-template-columns: 60px 1fr 60px; /* Espacio para iconos a los lados */
+    align-items: center;
+    padding: 15px 40px;
+    background: #efefef;
+    border-top: 3px solid black;
+    position: sticky; /* para que te siga al bajar */
+    top: 0;
+    z-index: 100;
+}
+
+/* Ajuste de iconos SVG */
+.svg-icon {
+    width: 20px; /* con esto controlas los tamaños de iconos */
+    height: auto;
+    display: block;
+    cursor: pointer;
+}
+
+.nav-left {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.nav-right {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* centro (categorias) */
+.nav-center {
+    display: flex;
+    justify-content: space-evenly;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav-center span {
+    cursor: pointer;
+    position: relative;
+}
+
+.nav-center span::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    background: black;
+    transition: 0.3s;
+}
+
+.nav-center span:hover::after {
+    width: 100%;
+}
+
+/* secciones */
+.section {
+    padding: 60px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section h2 {
+    text-align: center;
+    font-weight: normal;
+    margin-bottom: 40px;
+    text-transform: lowercase;
+    font-style: italic;
+    font-size: 24px;
+}
+
+/* picks */
+.grid-top {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    
+    background: #ddd;
+    transition: 0.3s;
+}
+
+.card:hover {
+    background: #d4d4d4;
+}
+
+/* catalogo de 4x2) */
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 Columnas */
+    grid-template-rows: repeat(2, 1fr);    /* 2 Filas */
+    gap: 20px;
+}
+
+.item {
+    width: 100%;
+    aspect-ratio: 1 / 1; 
+    background: #bbb;
+    transition: transform 0.3s ease;
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    background: #aaa;
+}
+
+/* FOOTER */
+footer {
+    margin-top: 60px;
+    padding: 60px 40px;
+    background: #eaeaea;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #ccc;
+}
+
+.logo {
+    font-size: 24px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.footer-links {
+    display: flex;
+    gap: 30px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+/* si quieres borrar esto todo bien eh, porque esto es para adaptacion movil, yo siempre lo pongo por maña mia*/
+@media (max-width: 768px) {
+    .catalogo, .grid-top {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .nav-center {
+        display: none; 
+    }
+}
